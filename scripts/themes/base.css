@@ -1,0 +1,519 @@
+/* Shared base styles for A4 PDF export */
+:root {
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun",
+    Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Microsoft YaHei", monospace;
+  --accent-color: #0f5266;
+  --heading-color: #0f172a;
+  --callout-bg: #edf6f8;
+  --callout-text: #0f3a47;
+  --meta-bg: #f8fafc;
+  --meta-border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 10.2pt;
+  line-height: 1.65;
+  color: #1f2937;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Pagination hygiene */
+h1, h2, h3, h4, h5, h6 {
+  break-after: avoid;
+  page-break-after: avoid;
+  line-height: 1.3;
+}
+
+blockquote, figure, .markdown-alert, .mermaid, .math-display, .pre-keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+p, li {
+  orphans: 3;
+  widows: 3;
+}
+
+.page-break {
+  break-after: page;
+  page-break-after: always;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body.h1-new-page .markdown-body h1:not(:first-of-type) {
+  break-before: page;
+  page-break-before: always;
+}
+
+body.h2-new-page .markdown-body h2 {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Headings */
+.markdown-body > h1:first-child {
+  margin-top: 0;
+}
+
+h1 { font-size: 19pt; margin: 1.2em 0 0.6em; }
+h2 { font-size: 14pt; margin: 1.25em 0 0.5em; }
+h3 { font-size: 11.5pt; margin: 1.1em 0 0.4em; }
+h4 { font-size: 10.5pt; margin: 0.9em 0 0.35em; }
+
+p {
+  margin: 0.55em 0;
+}
+
+a {
+  color: var(--accent-color, #1d4ed8);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+mark {
+  background: #fef08a;
+  color: inherit;
+  padding: 0.05em 0.2em;
+  border-radius: 2px;
+}
+
+.wikilink {
+  color: var(--accent-color, #0f5266);
+  border-bottom: 1px dotted currentColor;
+}
+
+ul, ol {
+  margin: 0.45em 0;
+  padding-left: 1.6em;
+}
+
+li {
+  margin: 0.2em 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+li > ul, li > ol {
+  margin: 0.15em 0;
+}
+
+/* Task lists */
+.contains-task-list {
+  list-style: none;
+  padding-left: 0.3em;
+}
+
+.task-list-item-checkbox {
+  margin-right: 0.45em;
+  vertical-align: middle;
+}
+
+/* Horizontal rule */
+hr {
+  border: 0;
+  border-top: 1px solid #d1d5db;
+  margin: 1.2em 0;
+}
+
+/* Code blocks & inline code */
+code {
+  font-family: var(--font-mono);
+  font-size: 8.8pt;
+  background: #f3f4f6;
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  word-break: break-word;
+}
+
+h1 code, h2 code, h3 code, h4 code {
+  font-size: 0.88em;
+}
+
+pre {
+  margin: 0.8em 0;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 8.4pt;
+  line-height: 1.5;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Wide-table protection & repeating headers */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  margin: 0.9em 0;
+  font-size: 8.8pt;
+  line-height: 1.45;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+th {
+  font-weight: 600;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.table-keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.table-fixed-cols {
+  table-layout: fixed;
+}
+
+/* Leading metadata card extracted from **Key**: Value lines */
+.meta-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 18px;
+  margin: 0.55em 0 1em 0;
+  padding: 9px 12px;
+  background: var(--meta-bg, #f8fafc);
+  border: 1px solid var(--meta-border, #e2e8f0);
+  border-radius: 5px;
+  font-size: 8.6pt;
+  line-height: 1.45;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.meta-card-single {
+  grid-template-columns: 1fr;
+  gap: 4px 0;
+}
+
+.meta-item {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.meta-card-single .meta-item {
+  grid-template-columns: var(--meta-label-w, 6.5em) 1fr;
+}
+
+.meta-item-full {
+  grid-column: 1 / -1;
+}
+
+.meta-label {
+  font-weight: 700;
+  color: var(--accent-color, #0f5266);
+  white-space: nowrap;
+}
+
+.meta-value {
+  color: #1f2937;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.meta-value code {
+  font-size: 8pt;
+}
+
+/* Chapter lead summary callout */
+.lead-callout {
+  margin: 0.5em 0 0.7em 0;
+  padding: 6px 10px;
+  background: var(--callout-bg, #edf6f8);
+  border: 1px solid rgba(15, 82, 102, 0.16);
+  border-left: 3px solid var(--accent-color, #0f5266);
+  border-radius: 4px;
+  color: var(--callout-text, #0f3a47);
+  font-size: 9pt;
+  line-height: 1.5;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Auto 2-column short flat list */
+.list-two-col {
+  column-count: 2;
+  column-gap: 22px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.list-two-col li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Blockquotes */
+blockquote {
+  margin: 0.75em 0;
+  padding: 6px 12px;
+  border-left: 3.5px solid #94a3b8;
+  background: #f8fafc;
+  color: #334155;
+}
+
+blockquote > p:first-child { margin-top: 0; }
+blockquote > p:last-child { margin-bottom: 0; }
+
+/* Images (with max-height guard against tall screenshot clipping) */
+img {
+  max-width: 100%;
+  max-height: 235mm;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 10px auto;
+  border-radius: 4px;
+}
+
+.is-landscape img {
+  max-height: 155mm;
+}
+
+/* Mermaid & Math */
+.mermaid {
+  text-align: center;
+  margin: 1em 0;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.math-display {
+  margin: 0.8em 0;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Footnotes */
+.footnotes {
+  margin-top: 1.6em;
+  font-size: 8.5pt;
+  color: #475569;
+}
+
+/* GitHub Alerts & Obsidian Callouts */
+.markdown-alert {
+  margin: 0.85em 0;
+  padding: 8px 12px;
+  border-left: 4px solid #64748b;
+  border-radius: 0 4px 4px 0;
+  background: #f8fafc;
+}
+
+.markdown-alert > p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-alert-title {
+  font-weight: 700;
+  font-size: 9pt;
+  letter-spacing: 0.02em;
+  margin: 0 0 4px 0;
+}
+
+.markdown-alert-note {
+  border-left-color: #0969da;
+  background: #f0f6ff;
+}
+.markdown-alert-note .markdown-alert-title { color: #0969da; }
+
+.markdown-alert-tip {
+  border-left-color: #1a7f37;
+  background: #f0fbf3;
+}
+.markdown-alert-tip .markdown-alert-title { color: #1a7f37; }
+
+.markdown-alert-important {
+  border-left-color: #8250df;
+  background: #f7f2ff;
+}
+.markdown-alert-important .markdown-alert-title { color: #8250df; }
+
+.markdown-alert-warning {
+  border-left-color: #bf8700;
+  background: #fffbeb;
+}
+.markdown-alert-warning .markdown-alert-title { color: #9a6700; }
+
+.markdown-alert-caution {
+  border-left-color: #cf222e;
+  background: #fff1f2;
+}
+.markdown-alert-caution .markdown-alert-title { color: #cf222e; }
+
+.markdown-alert-quote {
+  border-left-color: #64748b;
+  background: #f8fafc;
+}
+.markdown-alert-quote .markdown-alert-title { color: #475569; }
+
+/* Cover Page */
+.cover-page {
+  min-height: 230mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 12mm;
+  break-after: page;
+  page-break-after: always;
+}
+
+.is-landscape .cover-page {
+  min-height: 155mm;
+}
+
+.cover-logo {
+  max-height: 44px;
+  max-width: 180px;
+  width: auto;
+  height: auto;
+  margin: 0 0 22px 0;
+  border-radius: 0;
+}
+
+.cover-accent {
+  width: 56px;
+  height: 5px;
+  background: var(--accent-color, #1b365d);
+  margin-bottom: 18px;
+}
+
+.cover-title {
+  font-size: 28pt;
+  font-weight: 700;
+  color: var(--heading-color, #0f172a);
+  margin: 0 0 12px 0;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.cover-subtitle {
+  font-size: 13pt;
+  color: #475569;
+  margin: 0 0 24px 0;
+}
+
+.cover-divider {
+  width: 100%;
+  height: 1px;
+  background: #cbd5e1;
+  margin: 18px 0;
+}
+
+.cover-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10.5pt;
+  color: #334155;
+}
+
+/* Table of Contents */
+.toc {
+  margin: 0 0 1.4em 0;
+  padding: 12px 16px;
+  background: var(--meta-bg, #f8fafc);
+  border: 1px solid var(--meta-border, #e2e8f0);
+  border-radius: 6px;
+  break-after: page;
+  page-break-after: always;
+}
+
+.toc-title {
+  margin: 0 0 8px 0;
+  font-size: 12.5pt;
+  color: var(--heading-color, #1b365d);
+  border: none !important;
+  padding: 0 !important;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 3px 0;
+  line-height: 1.45;
+}
+
+.toc-level-1 { font-weight: 600; margin-top: 6px !important; }
+.toc-level-2 { padding-left: 16px; font-size: 9.5pt; }
+.toc-level-3 { padding-left: 32px; font-size: 9pt; color: #475569; }
+
+/* Watermark */
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.watermark-layer span {
+  font-size: 54pt;
+  font-weight: 700;
+  color: rgba(100, 116, 139, 0.08);
+  transform: rotate(-32deg);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  user-select: none;
+}

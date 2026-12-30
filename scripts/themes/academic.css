@@ -1,0 +1,85 @@
+/* Warm Academic / Bookish Serif theme (inspired by academic & Obsidian long-form notes) */
+:root {
+  --accent-color: #7c2d12;
+  --heading-color: #431407;
+  --callout-bg: #fdf8f3;
+  --callout-text: #431407;
+  --meta-bg: #faf7f2;
+  --meta-border: #e7dfd5;
+}
+
+body.theme-academic {
+  font-family: var(--font-serif);
+  font-size: 10pt;
+  line-height: 1.72;
+  color: #1c1917;
+}
+
+body.theme-academic p {
+  text-align: justify;
+  margin: 0.5em 0;
+}
+
+body.theme-academic h1 {
+  font-size: 18pt;
+  color: var(--heading-color);
+  border-bottom: 1.5px solid var(--accent-color);
+  padding-bottom: 5px;
+  margin: 0.9em 0 0.5em;
+  text-align: left;
+}
+
+body.theme-academic h2 {
+  font-size: 13pt;
+  color: var(--heading-color);
+  margin: 1.15em 0 0.45em;
+  border-bottom: 0.5px solid #d6ccc2;
+  padding-bottom: 3px;
+}
+
+body.theme-academic h3 {
+  font-size: 10.8pt;
+  color: var(--accent-color);
+  margin: 0.9em 0 0.35em;
+}
+
+/* Booktabs-style academic table */
+body.theme-academic table {
+  font-family: var(--font-sans);
+  font-size: 8.6pt;
+  border-top: 1.5px solid #292524;
+  border-bottom: 1.5px solid #292524;
+  margin: 0.9em 0;
+}
+
+body.theme-academic th,
+body.theme-academic td {
+  border-left: none;
+  border-right: none;
+  border-color: #e7e5e4;
+  padding: 5.5px 7px;
+}
+
+body.theme-academic th {
+  background: #faf7f2;
+  color: #1c1917;
+  border-bottom: 1px solid #57534e;
+}
+
+body.theme-academic blockquote {
+  border-left: 3px solid var(--accent-color);
+  background: #faf7f2;
+  color: #44403c;
+  font-style: normal;
+}
+
+body.theme-academic code {
+  background: #f5f0e8;
+  color: #7c2d12;
+  font-size: 8.4pt;
+}
+
+body.theme-academic pre {
+  background: #faf7f2;
+  border-color: #e7dfd5;
+}

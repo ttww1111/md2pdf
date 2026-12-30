@@ -1,0 +1,65 @@
+/* Compact / Archival High-Density theme */
+:root {
+  --accent-color: #334155;
+  --heading-color: #0f172a;
+  --callout-bg: #f1f5f9;
+  --callout-text: #1e293b;
+  --meta-bg: #f8fafc;
+  --meta-border: #cbd5e1;
+}
+
+body.theme-compact {
+  font-size: 9pt;
+  line-height: 1.48;
+  color: #111827;
+}
+
+body.theme-compact h1 {
+  font-size: 15pt;
+  margin: 0.8em 0 0.4em;
+  border-bottom: 1.5px solid var(--accent-color);
+  padding-bottom: 3px;
+}
+
+body.theme-compact h2 {
+  font-size: 11.5pt;
+  margin: 0.9em 0 0.35em;
+  color: var(--heading-color);
+}
+
+body.theme-compact h3 {
+  font-size: 10pt;
+  margin: 0.7em 0 0.25em;
+}
+
+body.theme-compact p,
+body.theme-compact li {
+  margin: 0.28em 0;
+}
+
+body.theme-compact table {
+  font-size: 8.2pt;
+  margin: 0.55em 0;
+}
+
+body.theme-compact th,
+body.theme-compact td {
+  padding: 4px 6px;
+}
+
+body.theme-compact th {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+body.theme-compact pre {
+  font-size: 7.8pt;
+  padding: 7px 9px;
+  margin: 0.5em 0;
+}
+
+body.theme-compact blockquote,
+body.theme-compact .markdown-alert {
+  padding: 5px 9px;
+  margin: 0.5em 0;
+}

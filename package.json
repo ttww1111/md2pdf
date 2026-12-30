@@ -1,0 +1,29 @@
+{
+  "name": "md2pdf",
+  "version": "1.1.0",
+  "description": "100% offline, token-efficient Markdown & Obsidian to A4 PDF Agent Skill using Chrome/Edge headless printing.",
+  "license": "MIT",
+  "repository": "https://github.com/ttww1111/md2pdf.git",
+  "type": "module",
+  "bin": {
+    "md2pdf": "./scripts/md2pdf.mjs"
+  },
+  "scripts": {
+    "doctor": "node scripts/md2pdf.mjs --doctor",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^11.6.0",
+    "puppeteer-core": "^24.6.0"
+  }
+}

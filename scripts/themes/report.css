@@ -1,0 +1,110 @@
+/* Executive / Deep-Teal Ink-Saving Report theme */
+:root {
+  --accent-color: #0f5266;
+  --heading-color: #0f5266;
+  --callout-bg: #edf6f8;
+  --callout-text: #0f3a47;
+  --meta-bg: #f8fafc;
+  --meta-border: #e2e8f0;
+}
+
+body.theme-report {
+  font-size: 9.2pt;
+  line-height: 1.56;
+  color: #1f2937;
+}
+
+body.theme-report h1 {
+  font-size: 17.5pt;
+  color: var(--heading-color);
+  border-bottom: 2.5px solid var(--accent-color);
+  padding-bottom: 5px;
+  margin: 0.8em 0 0.45em;
+}
+
+body.theme-report h2 {
+  font-size: 12.5pt;
+  color: var(--heading-color);
+  border-left: 3.5px solid var(--accent-color);
+  padding-left: 8px;
+  margin: 1em 0 0.4em;
+}
+
+body.theme-report h3 {
+  font-size: 10pt;
+  color: var(--heading-color);
+  margin: 0.75em 0 0.28em;
+}
+
+body.theme-report h3::before {
+  content: "• ";
+  color: #d97706;
+  font-weight: 700;
+}
+
+body.theme-report h3.h3-numbered::before {
+  content: none;
+}
+
+body.theme-report p {
+  margin: 0.38em 0;
+}
+
+body.theme-report ul,
+body.theme-report ol {
+  margin: 0.3em 0;
+}
+
+body.theme-report li {
+  margin: 0.14em 0;
+}
+
+body.theme-report table {
+  font-size: 8.35pt;
+  line-height: 1.42;
+  margin: 0.6em 0;
+}
+
+body.theme-report th,
+body.theme-report td {
+  padding: 5px 6.5px;
+}
+
+body.theme-report th {
+  background: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
+
+body.theme-report td {
+  border-color: #d5e0e4;
+}
+
+body.theme-report tbody tr:nth-child(even) {
+  background: #f5f9fa;
+}
+
+body.theme-report blockquote {
+  border-left: 3.5px solid #d97706;
+  background: #fffbeb;
+  color: #78350f;
+  padding: 6px 10px;
+  font-size: 8.8pt;
+}
+
+body.theme-report code {
+  background: #eef4f6;
+  color: var(--accent-color);
+  font-size: 8.2pt;
+}
+
+body.theme-report h1 code,
+body.theme-report h2 code,
+body.theme-report h3 code {
+  font-size: 0.88em;
+}
+
+body.theme-report .lead-callout {
+  border-color: #d5e6eb;
+  border-left-color: #d97706;
+}
