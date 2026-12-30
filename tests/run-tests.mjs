@@ -93,7 +93,7 @@ ${Array.from({ length: 25 }, (_, i) => `console.log("line ${i + 1}");`).join('\n
   assert.ok(rendered.html.includes('<div class="page-break"></div>'), 'Explicit pagebreak comment should render');
   assert.ok(rendered.html.includes('@page { size: A4 landscape;'), '@page landscape CSS should be injected');
   assert.ok(rendered.html.includes('letter-spacing: 0.01em'), 'Custom CSS should be appended');
-  assert.ok(!rendered.html.includes('pre-keep-together'), 'Long code block (>20 lines) should NOT get pre-keep-together');
+  assert.ok(!/class="[^"]*pre-keep-together/.test(rendered.html), 'Long code block (>20 lines) should NOT get pre-keep-together');
   console.log('[PASS] renderer (Obsidian, inline-code safety, pagebreak, custom CSS, @page)');
 
   // 3. End-to-end PDF generation across all 5 themes
